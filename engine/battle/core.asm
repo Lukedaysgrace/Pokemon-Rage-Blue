@@ -6860,7 +6860,17 @@ CalcEXPBarPixelLength:
 	ld a, [wEXPBarNeededEXP + 2]
 	ldh [hDivisor], a
 	ld b, 4
-	jp Divide
+	call Divide
+; EXP worth several levels gives a quotient above one byte, which would wrap to
+; a short bar; show a full bar instead.
+	ldh a, [hQuotient + 1]
+	ld b, a
+	ldh a, [hQuotient + 2]
+	or b
+	ret z
+	ld a, $40
+	ldh [hQuotient + 3], a
+	ret
 
 ; subtracts the three-byte number at hl from the one at bc and stores it at de
 SubThreeByteNum:

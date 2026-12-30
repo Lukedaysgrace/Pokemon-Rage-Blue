@@ -1760,7 +1760,9 @@ popo
 MinimizedMonSpriteEnd:
 
 AnimationSlideMonDownAndHide:
-; Slides the mon's sprite down and disappears. Used in Acid Armor.
+; Slides the mon's sprite down, hides it briefly, then shows it again. Used in
+; Acid Armor. The original game also erased the pic's tiles from VRAM here, so
+; the user stayed invisible until it switched out or fainted.
 	ld a, TILEMAP_SLIDE_DOWN_MON_PIC_7X5
 	ld c, 2
 .loop
@@ -1780,11 +1782,9 @@ AnimationSlideMonDownAndHide:
 	dec c
 	jr nz, .loop
 	call AnimationHideMonPic
-	ld hl, wTempPic
-	ld bc, PIC_SIZE tiles
-	xor a
-	call FillMemory
-	jp CopyTempPicToMonPic
+	ld c, 16
+	call DelayFrames
+	jp AnimationShowMonPic
 
 _AnimationSlideMonOff:
 ; Slides the mon's sprite off the screen horizontally by e tiles and waits

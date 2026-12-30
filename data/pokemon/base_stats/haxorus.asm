@@ -13,9 +13,9 @@
 	db SCRATCH, LEER, DRAGON_RAGE, SLASH
 	db GROWTH_SLOW
 
-	tmhm SWORDS_DANCE , CRUNCH       , TOXIC        , BODY_SLAM    , TAKE_DOWN    , \
-	     DOUBLE_EDGE  , HYPER_BEAM   , DRAGON_RAGE  , EARTHQUAKE   , DIG          , \
-	     DOUBLE_TEAM  , SWIFT        , REST         , ROCK_SLIDE   , SUBSTITUTE   , \
-	     CUT          , SURF         , STRENGTH
+	tmhm RAZOR_WIND   , SWORDS_DANCE , CRUNCH       , TOXIC        , BODY_SLAM    , \
+	     TAKE_DOWN    , DOUBLE_EDGE  , HYPER_BEAM   , COUNTER      , DRAGON_RAGE  , \
+	     EARTHQUAKE   , DIG          , DOUBLE_TEAM  , SWIFT        , REST         , \
+	     ROCK_SLIDE   , SUBSTITUTE   , CUT          , SURF         , STRENGTH
 	db BANK(HaxorusPicFront)
 	assert BANK(HaxorusPicFront) == BANK(HaxorusPicBack)

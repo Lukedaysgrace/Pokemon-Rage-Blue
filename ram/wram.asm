@@ -535,7 +535,11 @@ NEXTU
 wEnemyNumHits:: db
 ENDU
 
-	ds 8
+; level of the mon gaining EXP before it levels up, used to offer the moves of
+; every level it gains
+wLevelBeforeExpGain:: db
+
+	ds 7
 wMiscBattleDataEnd::
 ENDU
 

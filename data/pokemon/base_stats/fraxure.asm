@@ -13,8 +13,9 @@
 	db SCRATCH, LEER, DRAGON_RAGE, NO_MOVE
 	db GROWTH_SLOW
 
-	tmhm SWORDS_DANCE , CRUNCH       , TOXIC        , TAKE_DOWN    , DOUBLE_EDGE  , \
-	     DRAGON_RAGE  , DIG          , DOUBLE_TEAM  , SWIFT        , REST         , \
-	     SUBSTITUTE   , CUT          , SURF         , STRENGTH
+	tmhm RAZOR_WIND   , SWORDS_DANCE , CRUNCH       , TOXIC        , TAKE_DOWN    , \
+	     DOUBLE_EDGE  , COUNTER      , DRAGON_RAGE  , DIG          , DOUBLE_TEAM  , \
+	     SWIFT        , REST         , SUBSTITUTE   , CUT          , SURF         , \
+	     STRENGTH
 	db BANK(FraxurePicFront)
 	assert BANK(FraxurePicFront) == BANK(FraxurePicBack)

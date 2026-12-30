@@ -401,6 +401,65 @@ def traded_stat_exp(game):
     assert max_hp[1] > max_hp[0], max_hp
 
 
+def level_up_moves(game):
+    # Every move learned at the level is offered, not just the first one.
+    learned = []
+    game.stub("LearnMove")
+    bank, address = game.symbols["LearnMove"]
+    game.p.hook_register(bank, address, lambda _: learned.append(game.get("wMoveNum")), None)
+    names = {constant("constants/move_constants.asm", name): name
+             for name in ("WING_ATTACK", "PSYBEAM", "ROCK_SLIDE", "CRUNCH", "DIG", "SHADOW_BALL")}
+    for mon, level, expected in (("BUTTERFREE", 22, ["WING_ATTACK", "PSYBEAM"]),
+                                 ("PUPITAR", 30, ["ROCK_SLIDE", "CRUNCH"]),
+                                 ("GOLURK", 31, ["DIG", "SHADOW_BALL"])):
+        learned.clear()
+        game.set("wPokedexNum", species(mon))
+        game.set("wCurEnemyLevel", level)
+        game.set("wMonDataLocation", 0)
+        game.set("wWhichPokemon", 0)
+        moves = game.address("wPartyMon1Moves")
+        game.p.memory[moves:moves + 4] = [0] * 4
+        game.call("LearnMoveFromLevelUp", frames=30)
+        assert [names.get(move) for move in learned] == expected, (mon, learned)
+        assert game.get("wPokedexNum") == species(mon), mon
+    game.p.hook_deregister(bank, address)
+
+
+def exp_bar_length(game):
+    # EXP worth several levels must fill the bar, not wrap around to a short one.
+    game.set("wPlayerBattleStatus3", 0)
+    old_level = 5  # Pikachu: medium fast, 125 EXP at level 5 and 216 at level 6
+    for exp, expected in ((5 ** 3, 0), (170, (170 - 125) * 64 // 91), (13 ** 3, 64), (30 ** 3, 64)):
+        game.set("wWhichPokemon", 0)
+        game.set("wPlayerMonNumber", 0)
+        game.set("wEXPBarKeepFullFlag", 0)
+        game.set("wBattleMonSpecies", species("PIKACHU"))
+        game.set("wBattleMonLevel", old_level)
+        address = game.address("wPartyMon1Exp")
+        game.p.memory[address:address + 3] = list(exp.to_bytes(3, "big"))
+        game.call("CalcEXPBarPixelLength", frames=10)
+        length = game.p.memory[game.address("hQuotient") + 3]
+        assert length == expected, (exp, length, expected)
+
+
+def acid_armor_pic(game):
+    # Acid Armor hides the user's pic briefly. It must be shown again, and its
+    # tiles must not be overwritten (that left the user invisible).
+    for routine in ("DelayFrames", "Delay3", "CopyVideoData"):
+        game.stub(routine)
+    calls = []
+    hooks = [game.symbols[name] for name in ("AnimationShowMonPic", "CopyVideoData")]
+    game.p.hook_register(*hooks[0], lambda _: calls.append("show"), None)
+    game.p.hook_register(*hooks[1], lambda _: calls.append("overwrite"), None)
+    for turn in (0, 1):
+        calls.clear()
+        game.set("hWhoseTurn", turn)
+        game.call("AnimationSlideMonDownAndHide", frames=30)
+        assert calls == ["show"], f"turn {turn}: {calls}"
+    for hook in hooks:
+        game.p.hook_deregister(*hook)
+
+
 def main():
     failures = []
     with tempfile.TemporaryDirectory(prefix="rage-blue-audit-") as directory:
@@ -408,7 +467,8 @@ def main():
             game = Game(rom, directory)
             try:
                 for check in (damage_stats, critical_stats, transformed_pp, experience_levels, status_penalties, haze_status,
-                              leech_seed_toxic, sleep_recharge, field_move_species, traded_stat_exp, fossil_menu, transform_back_pic):
+                              leech_seed_toxic, sleep_recharge, field_move_species, traded_stat_exp, fossil_menu, level_up_moves,
+                              exp_bar_length, acid_armor_pic, transform_back_pic):
                     try:
                         check(game)
                         print(f"{rom}: {check.__name__} PASS")

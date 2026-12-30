@@ -349,6 +349,14 @@ LearnMoveFromLevelUp:
 	cp b ; is the move learnt at the mon's current level?
 	ld a, [hli] ; move ID
 	jr nz, .learnSetLoop
+; Keep going after this move: a mon can learn more than one move at the same
+; level (e.g. Butterfree's Wing Attack and Psybeam). The original game stopped
+; at the first one, so the rest could never be learned.
+	push hl
+	call .learnMove
+	pop hl
+	jr .learnSetLoop
+.learnMove
 	ld d, a ; ID of move to learn
 	ld a, [wMonDataLocation]
 	and a
@@ -366,7 +374,7 @@ LearnMoveFromLevelUp:
 .checkCurrentMovesLoop ; check if the move to learn is already known
 	ld a, [hli]
 	cp d
-	jr z, .done ; if already known, jump
+	ret z ; if already known, return
 	dec b
 	jr nz, .checkCurrentMovesLoop
 	ld a, d
@@ -374,7 +382,7 @@ LearnMoveFromLevelUp:
 	ld [wNamedObjectIndex], a
 	call GetMoveName
 	call CopyToStringBuffer
-	predef LearnMove
+	predef_jump LearnMove
 .done
 	ld a, [wCurPartySpecies]
 	ld [wPokedexNum], a

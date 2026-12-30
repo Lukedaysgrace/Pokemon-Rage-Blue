@@ -14,8 +14,9 @@
 	db GROWTH_SLOW
 
 	tmhm MEGA_PUNCH   , MEGA_KICK    , TOXIC        , SHADOW_BALL  , BODY_SLAM    , \
-	     ICE_BEAM     , BLIZZARD     , HYPER_BEAM   , EARTHQUAKE   , PSYCHIC_M    , \
-	     DOUBLE_TEAM  , METRONOME    , SWIFT        , DREAM_EATER  , REST         , \
-	     ROCK_SLIDE   , SUBSTITUTE   , STRENGTH     , FLASH
+	     DOUBLE_EDGE  , ICE_BEAM     , BLIZZARD     , HYPER_BEAM   , COUNTER      , \
+	     SEISMIC_TOSS , EARTHQUAKE   , PSYCHIC_M    , MIMIC        , DOUBLE_TEAM  , \
+	     METRONOME    , SWIFT        , DREAM_EATER  , REST         , ROCK_SLIDE   , \
+	     SUBSTITUTE   , STRENGTH     , FLASH
 	db BANK(DusknoirPicFront)
 	assert BANK(DusknoirPicFront) == BANK(DusknoirPicBack)

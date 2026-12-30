@@ -14,7 +14,8 @@
 	db GROWTH_MEDIUM_SLOW
 
 	tmhm RAZOR_WIND   , TOXIC        , SHADOW_BALL  , TAKE_DOWN    , DOUBLE_EDGE  , \
-	     HYPER_BEAM   , PSYCHIC_M    , DOUBLE_TEAM  , SWIFT        , DREAM_EATER  , \
-	     SKY_ATTACK   , REST         , THUNDER_WAVE , SUBSTITUTE   , FLY
+	     HYPER_BEAM   , PSYCHIC_M    , MIMIC        , DOUBLE_TEAM  , SWIFT        , \
+	     DREAM_EATER  , SKY_ATTACK   , REST         , THUNDER_WAVE , SUBSTITUTE   , \
+	     FLY
 	db BANK(HonchkrowPicFront)
 	assert BANK(HonchkrowPicFront) == BANK(HonchkrowPicBack)

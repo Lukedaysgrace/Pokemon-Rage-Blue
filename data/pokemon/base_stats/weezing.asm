@@ -15,9 +15,9 @@
 
 	; tm/hm learnset
 	tmhm TOXIC        , SHADOW_BALL  , BODY_SLAM    , TAKE_DOWN    , HYPER_BEAM   , \
-	     THUNDERBOLT  , THUNDER      , MIMIC        , DOUBLE_TEAM  , \
-	     BIDE         , SELFDESTRUCT , FLAMETHROWER , FIRE_BLAST   , SLUDGE_BOMB  , \
-	     REST         , EXPLOSION    , SUBSTITUTE   , FLASH
+	     THUNDERBOLT  , THUNDER      , MIMIC        , DOUBLE_TEAM  , BIDE         , \
+	     SELFDESTRUCT , FLAMETHROWER , FIRE_BLAST   , SLUDGE_BOMB  , REST         , \
+	     PSYWAVE      , EXPLOSION    , SUBSTITUTE   , FLASH
 	; end
 
 	db BANK(WeezingPicFront)

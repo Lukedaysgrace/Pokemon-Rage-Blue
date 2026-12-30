@@ -17,8 +17,8 @@
 	; tm/hm learnset
 	tmhm RAZOR_WIND   , SWORDS_DANCE , TOXIC        , TAKE_DOWN    , DOUBLE_EDGE  , \
 	     HYPER_BEAM   , METAL_CLAW   , COUNTER      , MIMIC        , DOUBLE_TEAM  , \
-	     SWIFT        , REST         , SUBSTITUTE   , CUT          , FLY          , \
-	     STRENGTH
+	     BIDE         , SWIFT        , REST         , SUBSTITUTE   , CUT          , \
+	     FLY          , STRENGTH
 	; end
 
 	db BANK(ScizorPicFront)

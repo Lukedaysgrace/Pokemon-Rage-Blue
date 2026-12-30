@@ -14,11 +14,12 @@
 	db GROWTH_MEDIUM_FAST ; growth rate
 
 	; tm/hm learnset
-	tmhm MEGA_PUNCH   , MEGA_KICK    , TOXIC        , BODY_SLAM    , TAKE_DOWN    , \
-	     DOUBLE_EDGE  , BUBBLEBEAM   , WATER_GUN    , ICE_BEAM     , BLIZZARD     , \
-	     HYPER_BEAM   , SUBMISSION   , COUNTER      , SEISMIC_TOSS , \
+	tmhm MEGA_PUNCH   , MEGA_KICK    , TOXIC        , SHADOW_BALL  , BODY_SLAM    , \
+	     TAKE_DOWN    , DOUBLE_EDGE  , BUBBLEBEAM   , WATER_GUN    , ICE_BEAM     , \
+	     BLIZZARD     , HYPER_BEAM   , SUBMISSION   , COUNTER      , SEISMIC_TOSS , \
 	     PSYCHIC_M    , TELEPORT     , MIMIC        , DOUBLE_TEAM  , REFLECT      , \
-	     BIDE         , METRONOME    , REST         , PSYWAVE      , SUBSTITUTE
+	     BIDE         , METRONOME    , DREAM_EATER  , REST         , PSYWAVE      , \
+	     SUBSTITUTE   , FLASH
 	; end
 
 	db BANK(MesmeriaPicFront)

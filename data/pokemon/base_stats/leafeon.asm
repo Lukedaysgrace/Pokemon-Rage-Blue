@@ -18,8 +18,8 @@
 	; tm/hm learnset
 	tmhm SWORDS_DANCE , TOXIC        , SHADOW_BALL  , BODY_SLAM    , TAKE_DOWN    , \
 	     DOUBLE_EDGE  , HYPER_BEAM   , MEGA_DRAIN   , SOLARBEAM    , DIG          , \
-	     MIMIC        , DOUBLE_TEAM  , SWIFT        , REST         , SUBSTITUTE   , \
-	     CUT          , STRENGTH     , FLASH
+	     MIMIC        , DOUBLE_TEAM  , REFLECT      , BIDE         , SWIFT        , \
+	     REST         , SUBSTITUTE   , CUT          , STRENGTH     , FLASH
 	; end
 
 	db BANK(LeafeonPicFront)

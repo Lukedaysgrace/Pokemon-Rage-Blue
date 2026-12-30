@@ -16,9 +16,9 @@
 
 	; tm/hm learnset
 	tmhm SWORDS_DANCE , TOXIC        , BODY_SLAM    , TAKE_DOWN    , DOUBLE_EDGE  , \
-	     HYPER_BEAM   , METAL_CLAW   , EARTHQUAKE   , FISSURE      , DIG          , \
-	     DOUBLE_TEAM  , SLUDGE_BOMB  , REST         , ROCK_SLIDE   , SUBSTITUTE   , \
-	     CUT          , STRENGTH
+	     HYPER_BEAM   , METAL_CLAW   , SUBMISSION   , EARTHQUAKE   , FISSURE      , \
+	     DIG          , DOUBLE_TEAM  , SLUDGE_BOMB  , REST         , ROCK_SLIDE   , \
+	     SUBSTITUTE   , CUT          , STRENGTH
 	; end
 
 	db BANK(ExcadrillPicFront)

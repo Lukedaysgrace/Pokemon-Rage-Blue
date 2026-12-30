@@ -10,6 +10,7 @@ in game:
 - indoor maps that load more overworld sprite sheets than VRAM can hold
 - scripted trainer battles that never load the trainer header's flag bit
 - map-script helpers that show/hide an object on every frame
+- evolutions that cannot use a TM/HM their earlier stage can
 """
 
 from __future__ import annotations
@@ -337,6 +338,44 @@ def check_per_frame_toggles() -> list[str]:
     return errors
 
 
+def check_evolution_tms() -> list[str]:
+    """An evolved Pokemon must learn every TM/HM its earlier stage can."""
+    errors: list[str] = []
+
+    def key(name: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", name.lower())
+
+    learnable: dict[str, tuple[Path, list[str]]] = {}
+    for path in sorted((ROOT / "data/pokemon/base_stats").glob("*.asm")):
+        source = "\n".join(strip_comment(line) for line in path.read_text(encoding="utf-8").splitlines())
+        species = re.search(r"\bDEX_(\w+)", source)
+        block = re.search(r"^[ \t]*tmhm\b((?:.*\\\n)*.*)", source, re.M)
+        if not species or not block:
+            errors.append(f"{path.relative_to(ROOT)}: missing dex number or tmhm list")
+            continue
+        learnable[key(species.group(1))] = (path, re.findall(r"\w+", block.group(1)))
+
+    current = None
+    for raw in (ROOT / "data/pokemon/evos_moves.asm").read_text(encoding="utf-8").splitlines():
+        line = strip_comment(raw)
+        label = re.match(r"^(\w+)EvosMoves:", line)
+        if label:
+            current = key(label.group(1))
+            continue
+        evolution = re.match(r"\s+(?:db EVOLVE_\w+|blue_evolve_\w+|red_evolve_\w+)\b.*?(\w+)$", line)
+        if not evolution or current is None:
+            continue
+        evolved = key(evolution.group(1))
+        if current not in learnable or evolved not in learnable:
+            errors.append(f"evolution {current} -> {evolved}: no base stats found")
+            continue
+        path, moves = learnable[evolved]
+        lost = [move for move in learnable[current][1] if move not in moves]
+        if lost:
+            errors.append(f"{path.relative_to(ROOT)}: loses TM/HM moves of {current}: {', '.join(lost)}")
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
     errors += check_text_widths()
@@ -344,6 +383,7 @@ def main() -> int:
     errors += check_overworld_sprites()
     errors += check_scripted_trainer_headers()
     errors += check_per_frame_toggles()
+    errors += check_evolution_tms()
     print(f"content errors: {len(errors)}")
     for error in errors:
         print(f"  {error}")

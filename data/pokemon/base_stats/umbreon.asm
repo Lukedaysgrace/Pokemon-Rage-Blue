@@ -17,8 +17,8 @@
 	; tm/hm learnset
 	tmhm CRUNCH       , TOXIC        , SHADOW_BALL  , BODY_SLAM    , TAKE_DOWN    , \
 	     DOUBLE_EDGE  , HYPER_BEAM   , DIG          , PSYCHIC_M    , MIMIC        , \
-	     DOUBLE_TEAM  , REFLECT      , SWIFT        , DREAM_EATER  , REST         , \
-	     THUNDER_WAVE , SUBSTITUTE   , CUT          , FLASH
+	     DOUBLE_TEAM  , REFLECT      , BIDE         , SWIFT        , DREAM_EATER  , \
+	     REST         , THUNDER_WAVE , SUBSTITUTE   , CUT          , FLASH
 	; end
 
 	db BANK(UmbreonPicFront)

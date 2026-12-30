@@ -179,6 +179,8 @@ GainExperience:
 	ld a, [wCurEnemyLevel]
 	push af
 	push hl
+	ld a, [hl]
+	ld [wLevelBeforeExpGain], a
 	ld a, d
 	ld [wCurEnemyLevel], a
 	ld [hl], a
@@ -267,9 +269,24 @@ GainExperience:
 	call LoadScreenTilesFromBuffer1
 	xor a ; PLAYER_PARTY_DATA
 	ld [wMonDataLocation], a
+; Offer the moves of every level gained. The original game only checked the
+; final level, so moves of any level skipped by a big EXP gain were lost.
+	ld a, [wCurEnemyLevel]
+	push af ; new level
 	ld a, [wCurSpecies]
 	ld [wPokedexNum], a
-	predef LearnMoveFromLevelUp
+.learnMovesLoop
+	ld a, [wLevelBeforeExpGain]
+	inc a
+	ld [wLevelBeforeExpGain], a
+	ld [wCurEnemyLevel], a
+	predef LearnMoveFromLevelUp ; leaves the species in [wPokedexNum]
+	pop bc ; b = new level
+	push bc
+	ld a, [wLevelBeforeExpGain]
+	cp b
+	jr c, .learnMovesLoop
+	pop af
 	ld hl, wCanEvolveFlags
 	ld a, [wWhichPokemon]
 	ld c, a

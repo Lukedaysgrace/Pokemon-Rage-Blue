@@ -19,7 +19,8 @@ ENDC
 
 	tmhm TOXIC        , SHADOW_BALL  , TAKE_DOWN    , DOUBLE_EDGE  , ICE_BEAM     , \
 	     BLIZZARD     , HYPER_BEAM   , SOLARBEAM    , THUNDERBOLT  , THUNDER      , \
-	     PSYCHIC_M    , MIMIC        , DOUBLE_TEAM  , SWIFT        , DREAM_EATER  , \
-	     REST         , THUNDER_WAVE , TRI_ATTACK   , SUBSTITUTE   , FLASH
+	     PSYCHIC_M    , TELEPORT     , MIMIC        , DOUBLE_TEAM  , REFLECT      , \
+	     BIDE         , SWIFT        , DREAM_EATER  , REST         , THUNDER_WAVE , \
+	     PSYWAVE      , TRI_ATTACK   , SUBSTITUTE   , FLASH
 	db BANK(Porygon2PicFront)
 	assert BANK(Porygon2PicFront) == BANK(Porygon2PicBack)

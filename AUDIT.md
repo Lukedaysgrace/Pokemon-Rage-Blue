@@ -1,3 +1,41 @@
+# Bug sweep — December 30, 2026
+
+## Scope
+
+Whole-game emulator sweep plus a review of everything that differs from
+pret/pokered. All 180 moves were used by both sides with animations on; every
+species' front, back and HD back sprite was compared with its PNG; every
+trainer class was battled; every map was entered and its NPC, player and
+tileset tiles compared with their sheets; every text ID in every map was
+opened; every map connection was crossed; and randomized battles and walking
+were run on both versions.
+
+## Bugs fixed
+
+| Problem | Correction |
+| --- | --- |
+| A clean build failed: `gfx/player/yellow.png` had five colors (two stray off-white pixels). Folders with an old converted copy kept building with the previous portrait. | Recolored the two pixels; the portrait is now four shades. |
+| Acid Armor erased the user's sprite tiles, leaving it invisible until it switched out or fainted. | The sprite slides away, then is shown again. |
+| A Pokémon that learns two moves at one level was only offered the first, so Butterfree's Psybeam, Pupitar's Crunch and Golurk's Shadow Ball could not be learned by leveling. | Every move at the level is offered. |
+| Gaining several levels at once skipped the moves of the levels in between. | Moves of every level gained are offered in order. |
+| The EXP bar could wrap to a short length when one battle was worth several levels. | It fills completely before the level up. |
+| Hitmontop, Aron, Lairon and Aggron had no HD back sprite. | Added from Crimson Crystal. |
+| Murkrow, Misdreavus and Mismagius weighed ten times too much in the Pokédex. | Corrected to 4.6, 2.2 and 9.7 lb. |
+| Wimpod and Golisopod had placeholder Pokédex data; Cranidos and Rampardos' category was cut short; Ampharos' height was wrong. | Corrected. |
+| 36 evolved Pokémon could not learn a TM or HM that their earlier stage could. Lickilicky lost 13, including Thunderbolt, Flamethrower, Shadow Ball, Solarbeam and Dig. | Every evolution keeps all of its earlier stages' TMs and HMs. |
+
+## New checks
+
+`tools/test_gameplay_regressions.py` gained `level_up_moves`,
+`exp_bar_length` and `acid_armor_pic`. All three fail on the previous code.
+`tools/audit_content.py` now reports any evolution that loses a TM or HM.
+
+## Notes, not changed
+
+- The website in `docs/` is generated from game data and is out of date in
+  places; `make site` refreshes it.
+- No link cable or physical hardware testing, and no full playthrough.
+
 # Code audit — October 13, 2026
 
 ## Scope

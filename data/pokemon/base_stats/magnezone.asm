@@ -16,9 +16,9 @@
 
 	; tm/hm learnset
 	tmhm TOXIC        , BODY_SLAM    , TAKE_DOWN    , DOUBLE_EDGE  , HYPER_BEAM   , \
-	     THUNDERBOLT  , THUNDER      , DOUBLE_TEAM  , REFLECT      , SELFDESTRUCT , \
-	     SWIFT        , REST         , THUNDER_WAVE , EXPLOSION    , TRI_ATTACK   , \
-	     SUBSTITUTE   , FLASH
+	     THUNDERBOLT  , THUNDER      , TELEPORT     , MIMIC        , DOUBLE_TEAM  , \
+	     REFLECT      , BIDE         , SELFDESTRUCT , SWIFT        , REST         , \
+	     THUNDER_WAVE , EXPLOSION    , TRI_ATTACK   , SUBSTITUTE   , FLASH
 	; end
 
 	db BANK(MagnezonePicFront)

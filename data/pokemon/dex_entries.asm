@@ -1383,7 +1383,7 @@ ScraggyDexEntry:
 MurkrowDexEntry:
 	db "DARKNESS@"
 	db 1,8
-	dw 461
+	dw 46
 	text_far _MurkrowDexEntry
 	text_end
 
@@ -1397,14 +1397,14 @@ HonchkrowDexEntry:
 MisdreavusDexEntry:
 	db "SCREECH@"
 	db 2,4
-	dw 220
+	dw 22
 	text_far _MisdreavusDexEntry
 	text_end
 
 MismagiusDexEntry:
 	db "MAGICAL@"
 	db 2,11
-	dw 971
+	dw 97
 	text_far _MismagiusDexEntry
 	text_end
 
@@ -1759,14 +1759,14 @@ HoundoomDexEntry:
 	text_end
 
 CranidosDexEntry:
-	db "HEADBUT@"
+	db "HEAD BUTT@"
 	db 2,11
 	dw 694
 	text_far _CranidosDexEntry
 	text_end
 
 RampardosDexEntry:
-	db "HEADBUT@"
+	db "HEAD BUTT@"
 	db 5,3
 	dw 2260
 	text_far _RampardosDexEntry
@@ -1801,16 +1801,16 @@ FlaaffyDexEntry:
 	text_end
 
 WimpodDexEntry:
-	db "HIPPO@"
-	db 2,7
-	dw 1091
+	db "TURN TAIL@"
+	db 1,8
+	dw 265
 	text_far _WimpodDexEntry
 	text_end
 
 GolisopodDexEntry:
-	db "HEAVY@"
+	db "HARD SCALE@"
 	db 6,7
-	dw 6610
+	dw 2381
 	text_far _GolisopodDexEntry
 	text_end
 
@@ -1844,7 +1844,7 @@ ArmaldoDexEntry:
 
 AmpharosDexEntry:
 	db "LIGHT@"
-	db 4,11
+	db 4,7
 	dw 1356
 	text_far _AmpharosDexEntry
 	text_end

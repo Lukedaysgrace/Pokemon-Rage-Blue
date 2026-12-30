@@ -16,8 +16,8 @@
 
 	; tm/hm learnset
 	tmhm CRUNCH       , TOXIC        , BODY_SLAM    , TAKE_DOWN    , DOUBLE_EDGE  , \
-	     HYPER_BEAM   , EARTHQUAKE   , FISSURE      , DIG          , \
-	     MIMIC        , DOUBLE_TEAM  , SELFDESTRUCT , REST         , EXPLOSION    , \
+	     HYPER_BEAM   , EARTHQUAKE   , FISSURE      , DIG          , MIMIC        , \
+	     DOUBLE_TEAM  , BIDE         , SELFDESTRUCT , REST         , EXPLOSION    , \
 	     ROCK_SLIDE   , SUBSTITUTE   , CUT          , STRENGTH
 	; end
 

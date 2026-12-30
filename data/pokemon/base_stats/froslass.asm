@@ -15,9 +15,10 @@
 
 	; tm/hm learnset
 	tmhm CRUNCH       , TOXIC        , SHADOW_BALL  , BODY_SLAM    , TAKE_DOWN    , \
-	     ICE_BEAM     , BLIZZARD     , HYPER_BEAM   , THUNDERBOLT  , THUNDER      , \
-	     PSYCHIC_M    , DOUBLE_TEAM  , REFLECT      , DREAM_EATER  , REST         , \
-	     THUNDER_WAVE , SUBSTITUTE   , FLASH
+	     DOUBLE_EDGE  , ICE_BEAM     , BLIZZARD     , HYPER_BEAM   , THUNDERBOLT  , \
+	     THUNDER      , PSYCHIC_M    , MIMIC        , DOUBLE_TEAM  , REFLECT      , \
+	     BIDE         , DREAM_EATER  , REST         , THUNDER_WAVE , SUBSTITUTE   , \
+	     FLASH
 	; end
 
 	db BANK(FroslassPicFront)

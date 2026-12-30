@@ -212,8 +212,7 @@ PokemonBackHDPicPointers::
 	dba DugtrioBackHDPic
 	dba VenomothBackHDPic
 	dba DewgongBackHDPic
-	db 0
-	dw 0
+	dba HitmontopBackHDPic
 	dba LickilickyBackHDPic
 	dba CaterpieBackHDPic
 	dba MetapodBackHDPic
@@ -274,10 +273,8 @@ PokemonBackHDPicPointers::
 	dba WartortleBackHDPic
 	dba CharizardBackHDPic
 	dba KrookodileBackHDPic
-	db 0
-	dw 0 ; Aron uses its low-definition back sprite
-	db 0
-	dw 0 ; Lairon uses its low-definition back sprite
+	dba AronBackHDPic
+	dba LaironBackHDPic
 	db 0
 	dw 0
 	dba OddishBackHDPic
@@ -349,8 +346,7 @@ PokemonBackHDPicPointers::
 	dba DonphanBackHDPic
 	dba HoundourBackHDPic
 	dba HoundoomBackHDPic
-	db 0
-	dw 0 ; Aggron uses its low-definition back sprite
+	dba AggronBackHDPic
 	assert_table_length NUM_POKEMON_INDEXES
 
 SECTION "Pokemon Back HD Pics 1", ROMX
@@ -655,3 +651,7 @@ SirfetchdBackHDPic:: INCBIN "gfx/pokemon/backhd/sirfetchdb.pic"
 SandileBackHDPic:: INCBIN "gfx/pokemon/backhd/sandileb.pic"
 KrokorokBackHDPic:: INCBIN "gfx/pokemon/backhd/krokorokb.pic"
 KrookodileBackHDPic:: INCBIN "gfx/pokemon/backhd/krookodileb.pic"
+AronBackHDPic:: INCBIN "gfx/pokemon/backhd/aronb.pic"
+LaironBackHDPic:: INCBIN "gfx/pokemon/backhd/laironb.pic"
+AggronBackHDPic:: INCBIN "gfx/pokemon/backhd/aggronb.pic"
+HitmontopBackHDPic:: INCBIN "gfx/pokemon/backhd/hitmontopb.pic"

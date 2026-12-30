@@ -17,8 +17,8 @@
 	; tm/hm learnset
 	tmhm TOXIC        , SHADOW_BALL  , BODY_SLAM    , TAKE_DOWN    , DOUBLE_EDGE  , \
 	     BUBBLEBEAM   , ICE_BEAM     , BLIZZARD     , HYPER_BEAM   , DIG          , \
-	     MIMIC        , DOUBLE_TEAM  , SWIFT        , REST         , SUBSTITUTE   , \
-	     STRENGTH
+	     MIMIC        , DOUBLE_TEAM  , REFLECT      , BIDE         , SWIFT        , \
+	     REST         , SUBSTITUTE   , STRENGTH
 	; end
 
 	db BANK(GlaceonPicFront)
